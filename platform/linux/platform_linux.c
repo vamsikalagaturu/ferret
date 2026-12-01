@@ -26,6 +26,9 @@ glfw_size_fn glfwSetFramebufferSizeCallback(void *window, glfw_size_fn fn);
 #define GLFW_PLATFORM_WAYLAND 0x00060003
 #define GLFW_PLATFORM_X11 0x00060004
 
+void drag_init(void); /* drag_linux.c */
+void drag_shutdown(void);
+
 static int wayland(void) { return glfwGetPlatform() == GLFW_PLATFORM_WAYLAND; }
 
 static float content_scale(void)
@@ -68,6 +71,7 @@ void plat_init_window(void)
     pthread_mutex_lock(&wake_lock);
     window_alive = 1;
     pthread_mutex_unlock(&wake_lock);
+    drag_init();
     int hz = GetMonitorRefreshRate(GetCurrentMonitor());
     SetTargetFPS(hz >= 30 ? hz : 60);
     if (wayland()) adopt_framebuffer_size();
@@ -97,6 +101,7 @@ void plat_close_window(void)
     pthread_mutex_lock(&wake_lock);
     window_alive = 0;
     pthread_mutex_unlock(&wake_lock);
+    drag_shutdown();
     CloseWindow();
 }
 

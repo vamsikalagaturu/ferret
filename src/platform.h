@@ -28,6 +28,9 @@ void plat_system_bars(int light); /* the status and navigation bars' icons dark,
 int plat_open(const char *path); /* in the app the system picks for it; 0 when handed over */
 /* paths separated by '\n' to the system's share sheet (Android); 0 when handed over, -1 where there is none */
 int plat_share(const char *paths);
+/* local files dragged out to other apps, from the left press held now, with a picture under the pointer (RGBA, w×h
+ * pixels at the given whole scale; NULL none); 0 when the drag started, -1 where none can */
+int plat_drag(const fr_strs *paths, const unsigned char *rgba, int w, int h, int scale);
 /* Open with: the desktop lists the apps itself (platform/linux/apps_linux.c), Android shows its own chooser */
 typedef struct {
     char *id, *name; /* the desktop ID ("org.gnome.TextEditor.desktop") and what it is called */

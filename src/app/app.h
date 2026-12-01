@@ -410,6 +410,7 @@ void trash_empty(void);   /* asks first */
 
 /* ---- files dropped on the window (drop.c), between frames ---- */
 void drop_poll(void);
+void drag_poll(void);
 
 /* ---- the split view's panes compared, and synced (compare.c) ---- */
 int compare_on(void);

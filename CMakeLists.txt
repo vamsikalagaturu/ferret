@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(ferret VERSION 0.1.4 DESCRIPTION "File explorer for Linux and Android" LANGUAGES C)
+project(ferret VERSION 0.1.5 DESCRIPTION "File explorer for Linux and Android" LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 option(FR_BUILD_PROGRAMS "Build the desktop program and the tests (off: only the core library, for Android)" ON)
@@ -175,11 +175,13 @@ if(FR_BUILD_PROGRAMS)
   file(GLOB FR_UI_SOURCES CONFIGURE_DEPENDS src/ui/*.c src/app/*.c)
   find_package(PkgConfig REQUIRED)
   pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd)
+  # dragging files out (drag_linux.c) talks to the display server itself, which GLFW only reaches through dlopen
+  pkg_check_modules(DRAG REQUIRED IMPORTED_TARGET wayland-client x11 xcursor)
   add_executable(ferret ${FR_UI_SOURCES} platform/linux/platform_linux.c platform/linux/disks_linux.c
-                 platform/linux/secret_linux.c platform/linux/apps_linux.c ${FR_ASSET_SOURCES})
+                 platform/linux/secret_linux.c platform/linux/apps_linux.c platform/linux/drag_linux.c ${FR_ASSET_SOURCES})
   target_include_directories(ferret PRIVATE src/ui src/app thirdparty/nanosvg)
   target_compile_options(ferret PRIVATE ${FR_WARNINGS})
-  target_link_libraries(ferret PRIVATE fercore raylib m PkgConfig::SYSTEMD)
+  target_link_libraries(ferret PRIVATE fercore raylib m PkgConfig::SYSTEMD PkgConfig::DRAG)
   # the keystore for server passwords; without it they last until ferret quits
   pkg_check_modules(LIBSECRET IMPORTED_TARGET libsecret-1>=0.19)
   if(LIBSECRET_FOUND)
