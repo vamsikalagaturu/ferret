@@ -614,6 +614,7 @@ static void between_frames(int keys)
 {
     run_deferred();
     drop_poll();
+    drag_poll();
     thumbs_poll();
     if (keys) keys_handle();
     if (!app.storage_ok) return;

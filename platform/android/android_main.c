@@ -547,6 +547,7 @@ int plat_share(const char *paths)
     return failed ? -1 : 0;
 }
 
+int plat_drag(const fr_strs *paths, const unsigned char *rgba, int w, int h, int scale) { return -1; }
 int plat_apps_for(const char *mime, fr_app_choices *out) { return -1; }
 int plat_open_app(const char *id, const fr_strs *paths) { return -1; }
 int plat_set_default_app(const char *mime, const char *id) { return -ENOTSUP; }
